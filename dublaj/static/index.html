@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/icon.svg"><title>Dublaj Studio</title><link rel="stylesheet" href="/studio.css"><script src="/review.js" defer></script><script src="/library.js" defer></script><script src="/jury.js" defer></script><script src="/scene_mix.js" defer></script><link rel="stylesheet" href="/desk.css"><script src="/desk.js" defer></script><script src="/tools.js" defer></script><script src="/workspace.js" defer></script><script src="/guide.js" defer></script><script src="/studio.js" defer></script></head>
+<body>
+<header><div class="bar"><svg viewBox="0 0 40 40" width="38" aria-hidden="true"><rect width="40" height="40" fill="#8ef2c1" rx="11"/><path d="M8 18v5m6-11v16m6-21v26m6-19v12m6-9v6" stroke="#092c27" stroke-width="3" stroke-linecap="round"/></svg>
+<strong>Dublaj <span>Studio</span></strong><a class="sceneLink" href="/scenes.html" target="_blank" rel="noopener" hidden id="sceneLink">Ara sahneler ↗</a><button id="projectsPanel" hidden>Projeler</button><button id="castPanel" hidden>Karakterler</button><button id="prepareScene" hidden>Ara sahne / Video ekle</button><button id="modelsPanel" hidden>Modeller</button><small id="saved">Yerel çalışma alanı</small>
+<div class="row right"><input type="file" hidden id="input" accept=".srt,.json,.csv"><button id="import">↑ İçe aktar</button><button id="csv">CSV ↓</button><button id="update">CSV güncelle</button><input type="file" accept=".csv" id="patch" hidden><button id="save">Projeyi indir</button></div></div></header>
+<main>
+<section id="editor">
+<div id="draftNotice" class="card" hidden role="status"></div>
+<div class="row"><input id="title" aria-label="Proje adı" maxlength="120"><button id="aiGuide" class="accent" hidden>AI Rehberi</button><button id="archive" hidden>Arşivi geri yükle</button><button id="clear">Yeni proje</button></div>
+<div class="card overview">
+<div class="row"><b>Zaman çizelgesi</b><span class="right" id="summary"></span></div>
+<div id="overviewBar" class="bar2"><button id="timeEdit" class="accent">Dalga formu</button><button id="zoomOut" aria-label="Uzaklaştır">−</button><button id="zoomIn" aria-label="Yakınlaştır">+</button><button id="zoomAll">Tümü</button><small id="visibleTime"></small></div>
+<canvas id="timeline" tabindex="0" height="99" aria-label="Repliklerin zaman aralıkları"></canvas>
+<input id="panTime" type="range" min="0" max="0" value="0" aria-label="Zaman çizelgesini kaydır" hidden>
+<div id="qualitySummary"></div>
+<div id="qualityStrip" class="bar2" aria-label="Kalite kontrol"></div>
+</div>
+<div class="row toolbar"><h2>Replikler</h2><button id="undo" disabled>Geri al</button><button id="merge" title="Aynı konuşmacının 260 ms veya daha yakın repliklerini birleştir">Birleştir</button><button class="right" id="add">＋ Replik</button></div>
+<div class="row filters"><input id="search" placeholder="Konuşmacı veya metin ara" aria-label="Replik ara"><select id="filter" aria-label="Görünüm"><option value="all">Tüm replikler</option><option value="marked">İşaretli</option><option value="pending">Dinlenmemiş</option><option value="notes">Açık notlar</option><option value="low">Puanı düşük</option><option value="channels">Kanalı kontrol et</option><option value="underTarget">Seçili puan düşük</option><option value="unrated">Puan bekliyor</option><option value="timing">Zamanlama</option><option value="collision">Çakışma</option><option value="eliminated">Ön elemede elenen</option><option value="identity">Karakter uyuşmazlığı</option><option value="approved">Onaylı</option><option value="alternates">Alternatifli</option><option value="source">Orijinali olan</option><option value="empty">Ses bekleyen</option></select><button id="prev">‹</button><small id="pages"></small><button id="next">›</button></div>
+<div class="sortBar">
+ <small>Sırala</small>
+ <select id="sort" aria-label="Replik sıralaması" title="Puan ve farklar mikste seçili adaydan alınır. Farklarda önce kaynak, yoksa pencere kullanılır.">
+  <option value="original">Proje sırası</option><option value="speaker">Konuşmacı</option>
+  <option value="start">Başlangıç</option><option value="length">Hedef süre</option>
+  <option value="in">Giriş sapması · ms</option><option value="out">Bitiş sapması · ms</option>
+  <option value="overlap">Çakışma · ms</option><option value="model">Model puanı</option>
+  <option value="human">Puanım</option><option value="technical">Teknik puan</option><option value="jury">Jüri puanı</option>
+  <option value="takes">Aday sayısı</option>
+ </select>
+ <select id="direction" aria-label="Sıralama yönü"><option value="asc">↑ Artan</option><option value="desc">↓ Azalan</option></select>
+ <button id="resetSort">Sıfırla</button><small id="matches" aria-live="polite"></small>
+</div>
+<div class="bar2"><button id="pagePick">Sayfayı seç</button><button id="allPick">Filtreyi seç</button><button id="none">Temizle</button><button id="bulk" class="accent">Seçilenleri yenile</button></div>
+<div id="lines"></div>
+<details class="card"><summary>Metin asistanı</summary><p id="llmInfo"></p>
+<div class="row"><select id="task" aria-label="İşlem"><option value="translate">Çevir</option><option value="adapt">Süreye uyarla</option><option value="write">Notlardan replik yaz</option></select><input id="target" value="Türkçe" aria-label="Hedef dil"><button id="translate">Modeli çalıştır</button></div></details>
+</section>
+<aside>
+<div class="card" id="sceneMixer" hidden></div>
+<div class="card">
+<div class="row"><h2>Ses ayarları</h2><small class="right" id="ready"></small></div>
+<label>Üretim motoru<select id="provider"><option value="hybrid">Vox + S3 Pro · Duyguya göre</option><option value="vox">VoxCPM2 · Yerel</option><optgroup label="Ses API’si"><option value="openrouter">OpenRouter</option><option value="fish">Fish Audio · Doğrudan</option><option value="elevenlabs">ElevenLabs · Doğrudan</option><option value="api">Özel WAV API</option></optgroup><option value="piper">Piper · İsteğe bağlı</option></select></label>
+<div id="hybrid" hidden>
+<p>Yoğun duyguda Vox, sakin repliklerde S3 Pro. Belirsiz replikler Vox’ta kalır. Her satırda yoğunluğu değiştirebilirsin.</p>
+<label>S3 bağlantısı<select id="gateway"><option value="openrouter">OpenRouter</option><option value="fish">Fish Audio</option></select></label>
+<label>S3 modeli<input id="s3Model" maxlength="160"></label>
+<label id="s3Use" class="row check"><input type="checkbox" id="s3Prompt"> S3’e örnek kayıt ve dökümünü gönder</label>
+<label id="s3VoiceLabel">S3 ses kimliği<input id="s3Voice" placeholder="Hesabındaki ses kimliği"></label>
+</div>
+<div id="voxpane">
+<label>Profil<select id="profile"></select></label>
+<div class="row"><input id="newname" placeholder="Profil kimliği" aria-label="Yeni profil kimliği"><button id="newprofile">＋ Profil</button></div>
+<label>Dublaj modu<select id="mode"><option value="design">Referanssız</option><option value="voice">Yalnızca ses referansı</option><option value="prompt">Örnek ve dökümü</option><option value="both">Örnek + döküm + ses referansı</option></select></label>
+<div id="refs">
+<p>İzinli PCM16 WAV seç. Yüklemeden önce kesiti seç.</p><div class="row"><label>Başlangıç · sn<input id="offset" type="number" min="0" step=".1" value="0"></label><label>Süre · sn<input id="length" type="number" min=".1" max="10" step=".1" value="10"></label></div>
+<label id="refblock">Ses referansı<input id="reference" type="file" accept=".wav"><small id="refstate"></small></label>
+<div id="promptblock"><label>Örnek kayıt<input id="prompt" type="file" accept=".wav"><small id="promptstate"></small></label><label>Örnekte duyulan sözler<textarea id="transcript" rows="2"></textarea></label></div>
+</div>
+<label class="row check"><input type="checkbox" id="tagged"> Üslup etiketlerini kullan</label>
+</div>
+<label id="cloud">Model kimliği<input id="model" placeholder="Sağlayıcıdaki model"></label><label id="other">Varsayılan ses<input id="voice" list="voices"></label><datalist id="voices"></datalist>
+<label>Hız sınırı <output id="speedval"></output><input id="speed" type="range" min="1" max="1.30" step=".01"></label>
+<p id="setup"></p>
+<button id="render" class="primary">Üretimi planla →</button>
+<div class="bar2"><button id="remix">Seçilileri miksle</button><button id="nextRound">Sonraki tur</button></div>
+</div>
+<div class="card">
+<h2>Oturum kuralları</h2>
+<div class="bar2"><button id="feedback">Notlarım ↓</button><button id="scoresOut">Puan şablonu ↓</button><button id="scoresIn">Puan veya MOSS notu al</button><input id="scoresFile" type="file" accept=".csv,.jsonl" hidden></div>
+<div class="row"><label>İlk aday sayısı<input type="number" id="initial" min="1" max="16"></label><label>Kabul puanı<input id="accept" type="number" min="0" max="100"></label></div>
+<label class="row check"><input id="reuseIdentical" type="checkbox">İlk üretimde aynı repliklerin ham sesini paylaş</label>
+<label>Puan kaynağı<select id="metric"><option value="technical">Teknik · süre ve hız</option><option value="human">Benim puanım</option><option value="model">İçe aktarılan model puanı</option><option value="jury">Jüri · ön eleme ve MOSS</option></select></label>
+<div class="row"><label>Replik sınırı<input id="cap" type="number" min="1" max="100"></label><label>İş sınırı<input id="total_cap" type="number" min="1" max="100000"></label></div>
+<p>Tur bitince alt sınır dahil, üst sınır hariç. Her satır ek aday sayısını belirler.</p>
+<div class="rule"><small>Tur</small><small>Alt</small><small>Üst</small><small>Adet</small></div>
+<div id="rules"></div><div class="bar2"><button id="ruleAdd">＋ Kural</button><button id="saveRule">Profili kaydet</button><button id="loadRule">Yükle</button></div>
+<label>Ortak yönetmen notu<textarea id="common_note" rows="2" placeholder="Bu tur için…"></textarea></label>
+<p>Notlar yerel iş kaydına eklenir. Ses modeline yalnız replik ve seçilen üslup gider.</p>
+</div>
+<details class="card" id="juryPanel" hidden>
+<summary>Jüri · EN → TR</summary>
+<p>Analiz seçili sesleri değiştirmez. Kilitli replikler korunur.</p>
+<label>Aşama<select id="juryPhase"><option value="source">1 · İngilizce kaynak profili</option><option value="screen" selected>2 · Türkçe adayları ele</option><option value="final">3 · Ön eleme ve MOSS finali</option></select></label>
+<label class="row check"><input id="juryMarked" type="checkbox">Yalnız işaretli replikler</label>
+<fieldset id="jurySpeakers"><legend>Konuşmacı kontrolü</legend>
+<label class="row check"><input type="checkbox" value="camp" checked>CAM++</label>
+<label class="row check"><input type="checkbox" value="ecapa" checked>ECAPA-TDNN</label>
+<label class="row check"><input type="checkbox" value="wavlm" checked>WavLM-SV</label>
+</fieldset>
+<label>Whisper<select id="juryAsr"><option>large-v3</option><option>large-v3-turbo</option><option>medium</option></select></label>
+<div class="row" id="juryChoices">
+<label>İçerik<select id="juryScope"><option value="mission">Normal</option><option value="cutscene">Ara sahne</option></select></label>
+<label>Finalist sınırı<input type="number" id="juryCount" min="1" max="16" placeholder="2"></label></div>
+<div id="juryFinal" hidden>
+<label>Son değerlendirme<select id="juryMoss"><option value="moss8">MOSS 8B</option><option value="moss4">MOSS 4B</option></select></label>
+<div class="row">
+<label>Bellek modu<select id="juryPrecision"><option value="auto">Otomatik</option><option value="native">Standart</option><option value="nf4">NF4</option></select></label>
+<label>Parti üst sınırı<select id="juryCap"><option>16</option><option>8</option><option>4</option><option>2</option><option>1</option></select></label>
+</div></div>
+<p id="jurySummary" role="status"></p>
+<div class="bar2"><button id="juryPreview">Ön kontrol</button><button id="juryStart" class="accent" disabled>Analizi başlat</button></div>
+</details>
+<div class="card"><div class="row"><h2>İşler</h2><small class="right" id="workers"></small></div>
+<p id="empty">Üretim ve jüri sonuçları burada görünür.</p>
+<div id="history" hidden><select id="job" aria-label="İş seç"></select><progress id="progress"></progress><div class="row"><small id="status"></small><button class="right" id="action"></button><button id="restore">Projeyi aç</button></div><p id="error"></p>
+<div id="juryHistory" hidden></div><div id="results" hidden><video controls id="videoMix" hidden></video><a class="button accent" id="downloadVideo" download hidden>↓ Dublajlı videoyu indir</a><audio controls id="mix" preload="metadata"></audio><a class="button" id="download" download>↓ Tüm çıktıları indir · ZIP</a><p id="review"></p><div id="warnings"></div></div></div></div>
+<details class="card"><summary>Kurulum ve araçlar</summary><p>Ses modellerini seçmek için proje klasöründe <code>python install.py</code> çalıştır. CSV sütunları milisaniye cinsinden <code>start_ms, end_ms, speaker, text, voice, style</code>.</p><p>Büyük medya dosyalarını <code>dublaj split</code> ile böl, kayıtları <code>dublaj analyze</code> ile incele.</p><a href="/docs" target="_blank" rel="noopener">API belgeleri ↗</a></details>
+</aside></main>
+<div id="message" role="status" hidden></div>
+<dialog id="desk">
+<div class="deskHead"><div><small id="deskNo"></small><h2 id="deskTitle"></h2></div><button id="closeDesk" class="right">Kapat</button></div>
+<p id="deskText"></p>
+<div class="deskHead" id="waveChoices"><select id="waveTake" aria-label="Dinlenecek Türkçe aday"></select>
+<label id="useWaveChoice" class="row check"><input type="checkbox" id="waveSelect">Uygulayınca mikste kullan</label></div>
+<div class="bar2">
+<button id="listenEN">▶ Kaynak</button><button id="listenTR" class="accent">▶ Dublaj</button><button id="listenMix">▶ Ön miks</button><button id="stopDesk">Durdur</button>
+<label class="row check"><input id="repeatDesk" type="checkbox">Döngü</label>
+<output id="deskClock" class="right"></output>
+</div>
+<div id="deskPlot"><canvas id="wave" aria-label="Dalga formu. Başlangıç ve bitişi kenarlardan, zaman aralığını ortadan sürükle."></canvas><span id="playhead" hidden></span></div>
+<div class="bar2"><button id="waveLess" aria-label="Dalga formunu uzaklaştır">−</button><button id="waveMore" aria-label="Dalga formunu yakınlaştır">+</button><button id="waveFit">Sığdır</button><input id="wavePan" type="range" aria-label="Ses kesitinde ilerle" min="0" value="0"><small id="waveStatus" role="status"></small></div>
+<div class="deskGrid">
+<label>Giriş · ms<input id="waveStart" type="number" step="1" min="0"></label>
+<label>Bitiş · ms<input id="waveEnd" type="number" step="1" min="80"></label>
+<label>Dublaj kaydırma · ms<input id="waveOffset" type="number" step="1" min="-300000" max="300000"></label>
+<label>Replik · dB<input id="waveGain" type="number" step=".5" min="-60" max="12"></label>
+</div>
+<div id="waveScene" class="deskGrid">
+<label>Konuşma kanalı<select id="waveChannel"></select></label>
+<label>Çıkış<select id="waveOutput"></select></label>
+<label>Müzik · dB<input id="waveMusic" type="number" min="-60" max="12" step=".5"></label>
+<label>Efekt · dB<input id="waveEffects" type="number" min="-60" max="12" step=".5"></label>
+</div>
+<p id="waveHelp"></p><div class="deskHead"><button id="waveReset">Sıfırla</button><small id="waveInfo"></small><button id="saveDesk" class="accent right">Uygula</button></div>
+</dialog>
+<dialog id="utilities"></dialog>
+<dialog id="inspector"></dialog>
+<dialog id="plan"><div class="row"><h2>Üretim önizlemesi</h2><button class="right" id="cancelPlan">Kapat</button></div><p id="estimate"></p><div id="planIssues" hidden></div><div id="batch"></div><p id="budget"></p><label id="consent" class="row check" hidden><input id="allowReference" type="checkbox">Örnek ses ve dökümünün OpenRouter’a gönderilmesini onaylıyorum.</label><label id="missingConsent" class="row check" hidden><input id="allowMissing" type="checkbox">Eksik ses dosyası olan replikleri atlayarak devam et (raporda boşluk görünür).</label><button id="dispatch" class="accent">Kuyruğa gönder</button></dialog>
+</body></html>

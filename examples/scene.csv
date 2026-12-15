@@ -1,0 +1,4 @@
+start_ms,end_ms,speaker,text,voice,style,intensity,s3_voice
+0,2500,Deniz,İskeledeki son ışığı görüyor musun?,,curious,auto,
+2900,4700,Ekin,"Evet, bizi bekliyorlar.",,calm,calm,
+5200,7600,Deniz,Öyleyse bu gece yola çıkıyoruz.,,excited,intense,

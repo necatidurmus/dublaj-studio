@@ -1,0 +1,4 @@
+cue_id,start_ms,end_ms,speaker,source_text,text,style,intensity
+ders_01,0,2200,Deniz,The last ferry is here.,Son vapur geldi.,calm,calm
+ders_02,2500,4200,Ekin,Wait for me!,Beni bekle!,shouting,intense
+ders_03,4600,7000,Deniz,We still have time.,Daha vaktimiz var.,,auto

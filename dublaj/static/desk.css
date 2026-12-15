@@ -1,0 +1,47 @@
+#overviewBar{margin:10px 0 0}
+#visibleTime{margin-left:auto;font-variant-numeric:tabular-nums}
+#timeline{cursor:crosshair;touch-action:pan-y}
+#panTime{height:14px;margin:2px 0}
+#qualityStrip{border-top:1px solid var(--line);padding-top:12px}
+#qualityStrip button{display:flex;align-items:center;gap:8px;border-radius:20px;background:#161c24;font-weight:450}
+#qualityStrip b{color:var(--soft);font-variant-numeric:tabular-nums}
+#qualityStrip button[aria-pressed=true]{border-color:var(--mint);background:#233a39}
+#qualityStrip button:not(:disabled) b{color:#ffd296}
+#desk{width:min(1010px,96vw);padding:clamp(14px,2vw,26px)}
+.deskHead{display:flex;align-items:center;gap:12px}
+#deskTitle,#deskText{overflow-wrap:anywhere}
+#deskNo,#deskClock,#visibleTime,#waveInfo{font:12px ui-monospace,monospace;color:var(--mint)}
+#deskText{color:#e3ebf7;font-size:16px;margin:12px 0;max-height:5em;overflow:auto}
+#desk label.check{margin:0}
+#desk label.check input{margin:0}
+#deskPlot{border:1px solid #35434e;border-radius:10px;overflow:hidden;background:#0f141a}
+#wave{touch-action:none;margin:0;height:222px;cursor:crosshair}
+#wavePan{flex:1;min-width:86px}
+.deskGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.deskGrid label{margin:6px 0 0}
+#desk .bar2{margin:10px 0}
+#desk .deskHead small{white-space:normal}
+#saveDesk{padding:10px 22px}
+#utilities{width:min(740px,95vw)}
+#utilities progress{height:8px}
+#utilities .module{border:1px solid #38434d;border-radius:12px;padding:13px;margin:12px 0}
+#utilities .module small{margin-top:6px}
+#utilities button{white-space:normal}
+#utilities .deskHead{flex-wrap:wrap}
+#utilities form>.row{align-items:stretch}
+#utilities code{overflow-wrap:anywhere}
+@media(max-width:660px){.deskGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}#waveStatus{flex-basis:100%}#desk .deskHead{flex-wrap:wrap}#deskClock{margin-left:0}#desk .bar2 button{padding:7px 8px}}
+#qualitySummary{font-size:12px;color:#b3c8d8;font-variant-numeric:tabular-nums;margin:8px 0}
+#waveChoices select{flex:1}
+#waveChoices label{white-space:nowrap}
+@media(max-width:600px){#waveChoices select{flex-basis:100%}#visibleTime{margin:0}}
+#deskPlot{position:relative}
+#playhead{position:absolute;top:20px;bottom:0;width:1.5px;background:white;pointer-events:none}
+#utilities .castCards{max-height:38vh;overflow:auto;padding-right:8px}
+#utilities .castCards .module{margin:5px 0;padding:8px 12px}
+#utilities .row>label:not(.check),#utilities .row>p{flex:1}
+#utilities .module p{overflow-wrap:anywhere}
+#utilities .listen audio{height:32px}
+#utilities .guideAdvice{color:#edf3f6;font-size:15px;margin-top:2px}
+#utilities .guideTransfer textarea{font:13px/1.55 system-ui,sans-serif;background:#10161b}
+#utilities .guideTransfer small{margin-top:8px}

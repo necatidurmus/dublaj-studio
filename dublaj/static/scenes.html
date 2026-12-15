@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ara sahneler · Dublaj Studio</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/studio.css">
+  <link rel="stylesheet" href="/scenes.css">
+  <script src="/scenes.js" defer></script>
+</head>
+<body>
+<header><div class="bar">
+  <strong>Dublaj <span>Studio</span></strong>
+  <a class="sceneLink" href="/">← Replikler</a>
+  <b>Ara sahneler</b>
+  <div class="right row"><output id="saved" role="status"></output><button id="retry" hidden>Kaydı yinele</button><button id="export" disabled>Notları indir ↓</button></div>
+</div></header>
+<p id="loading" role="status">Ara sahneler açılıyor…</p>
+<main id="room" hidden>
+  <aside class="card">
+    <div class="row"><h2>Sahneler</h2><small id="total" class="right"></small></div>
+    <input type="search" id="find" placeholder="Sahne, karakter veya söz ara" aria-label="Sahne ara">
+    <select id="mission" aria-label="Görev"><option value="">Tüm görevler</option></select>
+    <select id="status" aria-label="Sahne durumu">
+      <option value="">Tüm durumlar</option><option value="new">Onay bekleyenler</option>
+      <option value="review">İşaretli sahne veya replik</option><option value="approved">Onaylı sahneler</option>
+      <option value="notes">Not yazılanlar</option>
+    </select>
+    <select id="order" aria-label="Sahne sıralaması">
+      <option value="index">Arşiv sırası</option><option value="name">Ada göre</option>
+      <option value="long">En uzun sahne</option><option value="short">En kısa sahne</option>
+      <option value="lines">En çok replik</option><option value="low">En düşük sahne puanım</option>
+    </select>
+    <nav id="scenes" aria-label="Sahne listesi"></nav>
+  </aside>
+  <section id="workspace">
+    <div class="card deck">
+      <div class="row">
+        <div><small id="chapter"></small><h1 id="sceneName"></h1></div>
+        <div class="row right"><button id="back" aria-label="Önceki sahne">‹</button><button id="forward" aria-label="Sonraki sahne">›</button></div>
+      </div>
+      <div class="bar2">
+        <button id="en" lang="tr">EN · Orijinal</button>
+        <button id="tr">TR · Dublaj</button>
+        <button id="full">Sahneyi baştan çal</button>
+        <label class="check"><input type="checkbox" id="loop"> Repliği tekrarla</label>
+        <button id="continue" hidden>Sahneye devam</button>
+      </div>
+      <audio id="track" controls preload="metadata" aria-label="Tam sahne"></audio>
+      <div class="row"><small id="now">Bir replik seç veya tam sahneyi dinle.</small><button class="right" id="locate">Çalanı bul</button></div>
+      <small id="warning" role="alert"></small>
+    </div>
+    <div class="card notes">
+      <div class="row"><h2>İnceleme</h2><small id="progress" class="right"></small></div>
+      <p id="prior" hidden></p>
+      <div class="bar2">
+        <button id="sceneFeedback">Sahne</button>
+        <button id="turnFeedback" disabled>Replik</button>
+        <button id="takeFeedback" hidden>Aday</button>
+        <small id="subject"></small>
+      </div>
+      <div id="comparison" hidden>
+        <small id="variant"></small>
+        <audio controls preload="none" id="alternative" aria-label="Eski aday"></audio>
+      </div>
+      <div class="fields">
+        <label>Durum<select id="state"><option value="new">Bekliyor</option><option value="review">Düzeltme gerekli</option><option value="approved">Onaylı</option></select></label>
+        <label>Puanım<input id="score" type="number" min="0" max="100" placeholder="0–100"></label>
+        <button id="pin">Sahne anını ekle</button><button hidden id="jump"></button><button hidden id="unpin">Anı kaldır</button>
+      </div>
+      <label for="note" class="sr">Dinleme notum</label>
+      <textarea id="note" rows="2" maxlength="4000" placeholder="Telaffuz, duygu veya senkron notu…"></textarea>
+    </div>
+    <section class="card script">
+      <div class="row"><h2>Replikler</h2><small id="count"></small>
+        <select id="lineOrder" class="right" aria-label="Replik sıralaması">
+          <option value="time">Zaman sırası</option><option value="score">Düşük arşiv puanı</option>
+          <option value="rating">Düşük puanım</option><option value="alternates">En çok aday</option><option value="speaker">Konuşmacı</option>
+        </select>
+      </div>
+      <div class="row">
+        <input id="words" type="search" placeholder="Konuşmacı, EN veya TR metin ara" aria-label="Sahne içinde ara">
+        <select id="lineFilter" aria-label="Replik filtresi">
+          <option value="">Tüm replikler</option><option value="review">Düzeltme gerekli</option>
+          <option value="alternatives">Adayı olanlar</option><option value="notes">Notu olanlar</option><option value="unrated">Puan vermediklerim</option>
+        </select>
+      </div>
+      <div id="turns"></div>
+    </section>
+  </section>
+</main>
+</body></html>

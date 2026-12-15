@@ -1,0 +1,15 @@
+include README.md
+include LICENSE
+include pyproject.toml
+include install.py
+include start.sh
+include start.bat
+recursive-include dublaj *.py *.json *.html *.css *.js *.svg
+recursive-include examples *.csv *.srt
+recursive-include notebooks *.ipynb
+recursive-include skills *.md *.yaml *.py *.csv
+recursive-include tests *.py
+prune issues
+prune build
+prune dist
+global-exclude *.pyc *.pyo __pycache__ *.sqlite3 *.db *.wav *.onnx *.safetensors *.ckpt *.pth .DS_Store

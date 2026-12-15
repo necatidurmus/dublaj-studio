@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dublaj Studio Rehberi"
+  short_description: "Projeni adım adım incele, senkron ve miks öğren"
+  default_prompt: "$dublaj-rehberi ile Dublaj Studio’yu kendi projem üzerinden öğret, ses üretmeden ilk adımı göster."

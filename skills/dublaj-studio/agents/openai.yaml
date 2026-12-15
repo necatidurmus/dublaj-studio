@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dublaj Studio"
+  short_description: "Arayüzsüz dublaj, sahne bölme ve zamanlama kontrolü"
+  default_prompt: "$dublaj-studio ile verdiğim projeyi arayüz açmadan işle ve zamanlama raporunu özetle."

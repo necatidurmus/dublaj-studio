@@ -1,0 +1,40 @@
+{
+  "revision": "58a8b9408e89ae616f72cdef2df05ebce43aa58d",
+  "voices": {
+    "tr_TR-dfki-medium": {
+      "path": "tr/tr_TR/dfki/medium",
+      "model_hash": "2a1eeca0c95bbd0b941544c78f2e70403c12498f6f19a6b61c3f95aa2fed8e25",
+      "size": 63221984,
+      "config_hash": "78a1d043af1f005527a76cccdde27bd628264db66069f179631288cfc7c92094",
+      "config_size": 6240
+    },
+    "en_US-lessac-medium": {
+      "path": "en/en_US/lessac/medium",
+      "model_hash": "5efe09e69902187827af646e1a6e9d269dee769f9877d17b16b1b46eeaaf019f",
+      "size": 63201294,
+      "config_hash": "efe19c417bed055f2d69908248c6ba650fa135bc868b0e6abb3da181dab690a0",
+      "config_size": 4885
+    },
+    "de_DE-thorsten-medium": {
+      "path": "de/de_DE/thorsten/medium",
+      "model_hash": "fd270eb3d1ebf91d763f8a0f949b1b1bebdfefaea18c3aaf8577dd34536e064f",
+      "size": 63221984,
+      "config_hash": "e5bb7410dcbbcc0be6f4544f6bc66612b315ab5cb3099ec44bb46d860bc7cca9",
+      "config_size": 6455
+    },
+    "es_ES-davefx-medium": {
+      "path": "es/es_ES/davefx/medium",
+      "model_hash": "d2c9224e122321aac3c33343957fff4d0f465226cb74c66b0f520ca3f8c0dd07",
+      "size": 63221984,
+      "config_hash": "7d82d069eccca0f87963bd23c33166fe1ef6d24a6b231543931bfe692397f256",
+      "config_size": 6175
+    },
+    "fr_FR-siwis-medium": {
+      "path": "fr/fr_FR/siwis/medium",
+      "model_hash": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+      "size": 63221984,
+      "config_hash": "3b3efdbcdcae930c40d8255527170ec5c87bf05e510b67f53d75fd028df40f43",
+      "config_size": 6369
+    }
+  }
+}

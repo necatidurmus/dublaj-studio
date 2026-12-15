@@ -1,0 +1,57 @@
+name: Studio smoke
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.11', '3.12']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install ".[test,agent]"
+      - run: python -m ruff check dublaj tests skills install.py
+      - run: python -m pytest -q
+      - run: python -m build --sdist --wheel
+      - name: Verify sdist and wheel contents
+        run: |
+          python -c "
+          import tarfile, tempfile, zipfile, subprocess, sys
+          from pathlib import Path
+          sdist = next(Path('dist').glob('*.tar.gz'))
+          wheel = next(Path('dist').glob('*.whl'))
+          forbidden = ('.wav', '.onnx', '.safetensors', '.ckpt', '.pth', '.sqlite3', '.db')
+          with zipfile.ZipFile(wheel) as z:
+              names = z.namelist()
+              assert 'dublaj/static/index.html' in names
+              assert not any(n.endswith(forbidden) for n in names), names
+          with tarfile.open(sdist) as t:
+              names = t.getnames()
+              assert not any(n.endswith(forbidden) for n in names), names
+              with tempfile.TemporaryDirectory() as tmp:
+                  t.extractall(tmp, filter='data')
+                  root = next(Path(tmp).iterdir())
+                  for rel in (
+                      'install.py', 'start.sh', 'start.bat',
+                      'examples/scene.csv', 'notebooks/Dublaj-Studio-Colab.ipynb',
+                      'skills/dublaj-rehberi/SKILL.md', 'skills/dublaj-rehberi/assets/ilk-sahne.csv',
+                      'skills/dublaj-rehberi/assets/duzeltme.csv', 'skills/dublaj-studio/SKILL.md',
+                  ):
+                      assert (root / rel).is_file(), rel
+                  subprocess.run([sys.executable, '-m', 'pytest', '-q', 'tests/test_distribution.py'], cwd=root, check=True)
+          "
+      - name: Check installed package outside source
+        working-directory: ${{ runner.temp }}
+        run: |
+          dublaj doctor
+          python -c "from dublaj.web import create_app; from fastapi.testclient import TestClient; assert TestClient(create_app(0),base_url='http://localhost').get('/').status_code==200"
